@@ -14,6 +14,5 @@ vendor/lib64/com.xiaomi.plugin.photosolid.so
 vendor/lib64/com.xiaomi.plugin.skinbeautifier.so
 vendor/lib64/com.xiaomi.plugin.superlowlight.so
 vendor/lib64/com.xiaomi.plugin.swflip.so
-vendor/lib64/libTrueSight.so
 vendor/lib64/libmialgoengine.so
 vendor/lib64/libmialgoengine2.so
