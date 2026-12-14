@@ -5,9 +5,9 @@
 #
 
 # Inherit from the proprietary version
-include vendor/xiaomi/air-micam/BoardConfigVendor.mk
+include vendor/xiaomi/tornado-micam/BoardConfigVendor.mk
 
-MIUICAMERA_PATH := device/xiaomi/air-micam
+MIUICAMERA_PATH := device/xiaomi/tornado-micam
 
 # Properties
 TARGET_SYSTEM_PROP += $(MIUICAMERA_PATH)/system.prop

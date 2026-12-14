@@ -96,8 +96,8 @@ def stub_plt_symbol(symbol_name: str):
     return impl
 
 namespace_imports = [
-    'device/xiaomi/air-micam',
-    'vendor/xiaomi/air',
+    'device/xiaomi/tornado-micam',
+    'vendor/xiaomi/tornado',
 ]
 
 blob_fixups: blob_fixups_user_type = {
@@ -113,7 +113,7 @@ blob_fixups: blob_fixups_user_type = {
     'system/lib64/vendor.mediatek.hardware.camera.isphal@1.0-system.so': blob_fixup()
         .fix_soname(),
     'system/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so': blob_fixup()
-        .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+        .replace_needed('android.hardware.graphics.common-V6-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
     'vendor/lib64/libmialgoengine.so': blob_fixup()
         .call(stub_plt_symbol('_ZN7android7RefBaseD2Ev')),
     'vendor/lib64/libmialgoengine2.so': blob_fixup()
@@ -123,7 +123,7 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'air-micam',
+    'tornado-micam',
     'xiaomi',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,

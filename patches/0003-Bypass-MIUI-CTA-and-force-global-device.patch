@@ -1,0 +1,61 @@
+From 9c4e87556b9ebd31fb02ccecdb6b5bbefd019bb3 Mon Sep 17 00:00:00 2001
+From: really-yash <298648678+really-yash@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 15:43:12 +0530
+Subject: [PATCH 3/4] Bypass MIUI CTA and force global device
+
+---
+ smali/com/android/camera/ActivityBase$c.smali          | 4 ----
+ smali_classes2/i6/d.smali                              | 2 +-
+ smali_classes3/com/xiaomi/camera/cta/requester/b.smali | 8 +-------
+ 3 files changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/smali/com/android/camera/ActivityBase$c.smali b/smali/com/android/camera/ActivityBase$c.smali
+index c781dfc..6bf55dd 100644
+--- a/smali/com/android/camera/ActivityBase$c.smali
++++ b/smali/com/android/camera/ActivityBase$c.smali
+@@ -81,10 +81,6 @@
+     goto/16 :goto_1
+ 
+     :pswitch_1
+-    const p1, 0x7f140b39
+-
+-    invoke-static {p0, p1, v7}, LB/g3;->b(Landroid/content/Context;IZ)V
+-
+     return-void
+ 
+     :pswitch_2
+diff --git a/smali_classes2/i6/d.smali b/smali_classes2/i6/d.smali
+index 9adc7f2..69d751f 100644
+--- a/smali_classes2/i6/d.smali
++++ b/smali_classes2/i6/d.smali
+@@ -227,7 +227,7 @@
+ 
+     invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+ 
+-    move-result v0
++    const/4 v0, 0x1
+ 
+     sput-boolean v0, Li6/d;->l:Z
+ 
+diff --git a/smali_classes3/com/xiaomi/camera/cta/requester/b.smali b/smali_classes3/com/xiaomi/camera/cta/requester/b.smali
+index 503ef3e..997a03c 100644
+--- a/smali_classes3/com/xiaomi/camera/cta/requester/b.smali
++++ b/smali_classes3/com/xiaomi/camera/cta/requester/b.smali
+@@ -137,13 +137,7 @@
+ .method public static c()Z
+     .locals 1
+ 
+-    invoke-static {}, Lcom/xiaomi/camera/cta/requester/b;->b()Lcom/xiaomi/camera/cta/requester/a;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Lcom/xiaomi/camera/cta/requester/a;->e()Z
+-
+-    move-result v0
++    const/4 v0, 0x1
+ 
+     return v0
+ .end method
+-- 
+2.56.0
+

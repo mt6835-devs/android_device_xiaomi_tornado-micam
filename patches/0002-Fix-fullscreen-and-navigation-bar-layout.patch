@@ -1,0 +1,156 @@
+From 55a15f474bcc28014bb2b5664316aa741d10c5fc Mon Sep 17 00:00:00 2001
+From: really-yash <298648678+really-yash@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 15:43:12 +0530
+Subject: [PATCH 2/4] Fix fullscreen and navigation bar layout
+
+---
+ smali/com/android/camera/Camera.smali         | 36 ++++++++++---------
+ smali/u0/d.smali                              | 34 ++++++++++++++++--
+ .../app/widget/ActionBarOverlayLayout.smali   | 14 ++++++++
+ 3 files changed, 64 insertions(+), 20 deletions(-)
+
+diff --git a/smali/com/android/camera/Camera.smali b/smali/com/android/camera/Camera.smali
+index 5a56850..0884a11 100644
+--- a/smali/com/android/camera/Camera.smali
++++ b/smali/com/android/camera/Camera.smali
+@@ -8598,37 +8598,39 @@
+ 
+     move-result-object p1
+ 
+-    invoke-virtual {p1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+-
+-    move-result-object v3
++    const/high16 v3, 0xc000000
+ 
+-    const/16 v4, 0x2700
+-
+-    invoke-virtual {v3, v4}, Landroid/view/View;->setSystemUiVisibility(I)V
++    invoke-virtual {p1, v3}, Landroid/view/Window;->clearFlags(I)V
+ 
+     const/high16 v3, -0x80000000
+ 
+     invoke-virtual {p1, v3}, Landroid/view/Window;->addFlags(I)V
+ 
+-    invoke-virtual {p1}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
++    invoke-virtual {p1, v0}, Landroid/view/Window;->setNavigationBarColor(I)V
+ 
+-    move-result-object p1
++    invoke-virtual {p1, v0}, Landroid/view/Window;->setStatusBarColor(I)V
+ 
+-    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
++    invoke-virtual {p1, v0}, Landroid/view/Window;->setNavigationBarContrastEnforced(Z)V
+ 
+-    const/16 v4, 0x1d
++    invoke-virtual {p1, v0}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
+ 
+-    if-le v3, v4, :cond_a
++    invoke-virtual {p1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+ 
+-    const/4 v3, 0x3
++    move-result-object v3
+ 
+-    goto :goto_1
++    const/16 v4, 0x700
+ 
+-    :cond_a
+-    move v3, v1
++    invoke-virtual {v3, v4}, Landroid/view/View;->setSystemUiVisibility(I)V
+ 
+-    :goto_1
+-    iput v3, p1, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
++    invoke-virtual {p1}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
++
++    move-result-object v3
++
++    const/4 v4, 0x1
++
++    iput v4, v3, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
++
++    invoke-virtual {p1, v3}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+ 
+     :cond_b
+     invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
+diff --git a/smali/u0/d.smali b/smali/u0/d.smali
+index 5808afa..b364200 100644
+--- a/smali/u0/d.smali
++++ b/smali/u0/d.smali
+@@ -1263,7 +1263,7 @@
+ .end method
+ 
+ .method public static t()Z
+-    .locals 2
++    .locals 3
+ 
+     sget-object v0, Lu0/d;->e:Ljava/lang/Boolean;
+ 
+@@ -1277,12 +1277,40 @@
+ 
+     move-result-object v0
+ 
++    :try_start_0
++    const-string v1, "navigation_mode"
++
++    const/4 v2, 0x0
++
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v1
++
++    const/4 v2, 0x2
++
++    if-ne v1, v2, :cond_aosp_fsg
++
++    const/4 v0, 0x1
++
++    goto :goto_0
++
++    :cond_aosp_fsg
+     const-string v1, "force_fsg_nav_bar"
+ 
+-    :try_start_0
+-    invoke-static {v0, v1}, Landroid/provider/MiuiSettings$Global;->getBoolean(Landroid/content/ContentResolver;Ljava/lang/String;)Z
++    const/4 v2, 0x0
++
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+     move-result v0
++
++    if-eqz v0, :cond_aosp_fsg_false
++
++    const/4 v0, 0x1
++
++    goto :goto_0
++
++    :cond_aosp_fsg_false
++    const/4 v0, 0x0
+     :try_end_0
+     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+ 
+diff --git a/smali_classes5/miuix/appcompat/internal/app/widget/ActionBarOverlayLayout.smali b/smali_classes5/miuix/appcompat/internal/app/widget/ActionBarOverlayLayout.smali
+index 79511c4..f71eb4b 100644
+--- a/smali_classes5/miuix/appcompat/internal/app/widget/ActionBarOverlayLayout.smali
++++ b/smali_classes5/miuix/appcompat/internal/app/widget/ActionBarOverlayLayout.smali
+@@ -432,6 +432,20 @@
+ 
+     const/4 v0, 0x0
+ 
++    if-eqz p0, :cond_skip_chk
++
++    invoke-virtual {p0}, Landroid/view/View;->getId()I
++
++    move-result v1
++
++    const v2, 0x1020002
++
++    if-ne v1, v2, :cond_skip_chk
++
++    return v0
++
++    :cond_skip_chk
++
+     if-nez p0, :cond_0
+ 
+     return v0
+-- 
+2.56.0
+
