@@ -1,7 +1,7 @@
-From 9c4e87556b9ebd31fb02ccecdb6b5bbefd019bb3 Mon Sep 17 00:00:00 2001
+From 0853a4f66f33651d2bea5d803845f45e51d44119 Mon Sep 17 00:00:00 2001
 From: really-yash <298648678+really-yash@users.noreply.github.com>
-Date: Mon, 14 Dec 2026 15:43:12 +0530
-Subject: [PATCH 3/4] Bypass MIUI CTA and force global device
+Date: Wed, 16 Dec 2026 14:19:46 +0530
+Subject: [PATCH 4/5] Bypass MIUI CTA and force global device
 
 ---
  smali/com/android/camera/ActivityBase$c.smali          | 4 ----
@@ -10,22 +10,22 @@ Subject: [PATCH 3/4] Bypass MIUI CTA and force global device
  3 files changed, 2 insertions(+), 12 deletions(-)
 
 diff --git a/smali/com/android/camera/ActivityBase$c.smali b/smali/com/android/camera/ActivityBase$c.smali
-index c781dfc..6bf55dd 100644
+index c015033..d9489e5 100644
 --- a/smali/com/android/camera/ActivityBase$c.smali
 +++ b/smali/com/android/camera/ActivityBase$c.smali
-@@ -81,10 +81,6 @@
+@@ -79,10 +79,6 @@
      goto/16 :goto_1
  
      :pswitch_1
--    const p1, 0x7f140b39
+-    const p1, 0x7f140bc5
 -
--    invoke-static {p0, p1, v7}, LB/g3;->b(Landroid/content/Context;IZ)V
+-    invoke-static {p0, p1, v1}, LB/o3;->b(Landroid/content/Context;IZ)V
 -
      return-void
  
      :pswitch_2
 diff --git a/smali_classes2/i6/d.smali b/smali_classes2/i6/d.smali
-index 9adc7f2..69d751f 100644
+index 9c301d8..1a2bdb9 100644
 --- a/smali_classes2/i6/d.smali
 +++ b/smali_classes2/i6/d.smali
 @@ -227,7 +227,7 @@
@@ -38,10 +38,10 @@ index 9adc7f2..69d751f 100644
      sput-boolean v0, Li6/d;->l:Z
  
 diff --git a/smali_classes3/com/xiaomi/camera/cta/requester/b.smali b/smali_classes3/com/xiaomi/camera/cta/requester/b.smali
-index 503ef3e..997a03c 100644
+index 1c1a4df..ba192b4 100644
 --- a/smali_classes3/com/xiaomi/camera/cta/requester/b.smali
 +++ b/smali_classes3/com/xiaomi/camera/cta/requester/b.smali
-@@ -137,13 +137,7 @@
+@@ -139,13 +139,7 @@
  .method public static c()Z
      .locals 1
  
@@ -49,7 +49,7 @@ index 503ef3e..997a03c 100644
 -
 -    move-result-object v0
 -
--    invoke-virtual {v0}, Lcom/xiaomi/camera/cta/requester/a;->e()Z
+-    invoke-virtual {v0}, Lcom/xiaomi/camera/cta/requester/a;->h()Z
 -
 -    move-result v0
 +    const/4 v0, 0x1

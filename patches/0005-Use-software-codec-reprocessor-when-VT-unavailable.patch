@@ -1,15 +1,14 @@
-From 35b399e3b56695d908f1835bfe1db5636a3f5525 Mon Sep 17 00:00:00 2001
+From 7bbbb593c1fdd5c1f252d718e3f84b2021cf1f89 Mon Sep 17 00:00:00 2001
 From: really-yash <298648678+really-yash@users.noreply.github.com>
-Date: Tue, 15 Dec 2026 16:19:25 +0530
-Subject: [PATCH 3/3] Use software codec reprocessor when VT camera is
- unavailable
+Date: Wed, 16 Dec 2026 14:19:46 +0530
+Subject: [PATCH 5/5] Use software codec reprocessor when VT unavailable
 
 ---
  smali/com/android/camera/b.smali | 17 +++++++++++++++++
  1 file changed, 17 insertions(+)
 
 diff --git a/smali/com/android/camera/b.smali b/smali/com/android/camera/b.smali
-index 8282cfd..7c08f5b 100644
+index 1004869..8a601a4 100644
 --- a/smali/com/android/camera/b.smali
 +++ b/smali/com/android/camera/b.smali
 @@ -70,6 +70,23 @@
